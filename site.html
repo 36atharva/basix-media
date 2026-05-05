@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Basix Media - Personal Branding On X For Founders</title>
+<meta name="description" content="We turn your personal brand into a client magnet - on autopilot. in 60 days." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0a1628; --bg-2:#0d1b33; --card:#132a52; --card-2:#16315e;
+  --border:rgba(255,255,255,0.08); --border-strong:rgba(255,255,255,0.16);
+  --accent:#2563eb; --accent-glow:rgba(37,99,235,0.45);
+  --text:#fff; --muted:rgba(255,255,255,0.62); --muted-2:rgba(255,255,255,0.45);
+  --green:#22c55e; --gold:#fbbf24;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Manrope',ui-sans-serif,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.serif{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-0.01em}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+.bm-nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s, backdrop-filter .3s, border-color .3s, padding .3s;border-bottom:1px solid transparent;padding:18px 0}
+.bm-nav.scrolled{background:rgba(10,22,40,0.78);backdrop-filter:saturate(150%) blur(14px);-webkit-backdrop-filter:saturate(150%) blur(14px);border-bottom-color:var(--border);padding:12px 0}
+.bm-nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Instrument Serif',serif;font-size:22px}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(140deg,#2563eb,#1e3a8a);display:grid;place-items:center;color:#fff;font-weight:700;font-family:'Manrope',sans-serif;font-size:18px;box-shadow:0 6px 22px -10px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,.18)}
+.logo b{font-family:'Manrope',sans-serif;font-weight:800;font-size:17px}
+.logo .light{font-family:'Manrope',sans-serif;font-weight:300;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14.5px;transition:transform .25s, box-shadow .25s, background .25s;box-shadow:0 10px 30px -12px var(--accent-glow);white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:#1d4ed8;box-shadow:0 16px 40px -12px var(--accent-glow)}
+.btn.lg{padding:16px 26px;font-size:15.5px}
+.btn.ghost{background:transparent;border:1px solid var(--border-strong);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,0.04)}
+
+/* HERO */
+.hero{position:relative;padding:160px 0 80px;overflow:hidden}
+.hero-grid-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(1200px 500px at 50% -10%, rgba(37,99,235,0.18), transparent 60%),linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);background-size:auto, 56px 56px, 56px 56px;mask-image:radial-gradient(ellipse 90% 70% at 50% 30%, #000 40%, transparent 80%);-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%, #000 40%, transparent 80%)}
+.hero-inner{position:relative;z-index:1;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:500;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.28);color:#a7f3c2}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 12px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+h1.hero-title{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(40px,6.4vw,78px);line-height:1.02;letter-spacing:-0.02em;margin:24px auto 18px;max-width:1000px}
+h1 .accent{color:#7aa9ff;font-style:italic}
+.hero-sub{color:var(--muted);font-size:clamp(15px,1.4vw,18px);max-width:700px;margin:0 auto 32px}
+.hero-cta-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+/* MOCKUP */
+.mockup{margin:64px auto 0;max-width:1040px;background:linear-gradient(180deg,#0f2347,#0c1c3a);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 50px 120px -40px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.03) inset}
+.mockup-bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--border);background:rgba(255,255,255,0.02)}
+.mockup-bar .dotr{width:11px;height:11px;border-radius:50%}
+.mockup-bar .dotr.r{background:#ef4444}.mockup-bar .dotr.y{background:#f59e0b}.mockup-bar .dotr.g{background:#22c55e}
+.mockup-bar .url{margin-left:14px;color:var(--muted-2);font-size:12px}
+.mockup-body{padding:28px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat-tile{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;transition:transform .3s, border-color .3s}
+.stat-tile:hover{transform:translateY(-3px);border-color:var(--border-strong)}
+.stat-tile .label{color:var(--muted-2);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.stat-tile .value{font-family:'Instrument Serif',serif;font-size:34px;line-height:1.1;margin-top:6px}
+.stat-tile .delta{display:inline-flex;align-items:center;gap:6px;color:#7aa9ff;font-size:13px;margin-top:6px;background:rgba(37,99,235,.12);padding:4px 10px;border-radius:999px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:160px;margin-top:28px;padding:0 4px}
+.bar{flex:1;background:linear-gradient(180deg,#1e3a8a,#1d4ed8);border-radius:6px 6px 2px 2px;opacity:.55;transition:transform .3s}
+.bar:hover{transform:scaleY(1.03)}
+.bar.glow{background:linear-gradient(180deg,#3b82f6,#2563eb);opacity:1;box-shadow:0 0 30px var(--accent-glow)}
+.review-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:36px;color:var(--muted)}
+.stars{color:var(--gold);letter-spacing:2px;font-size:18px}
+
+/* SECTIONS */
+.section{padding:90px 0;position:relative}
+.eyebrow{color:var(--muted-2);font-size:12px;text-transform:uppercase;letter-spacing:.18em;text-align:center}
+.marquee{margin-top:30px;overflow:hidden;mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);-webkit-mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)}
+.marquee-track{display:flex;gap:64px;width:max-content;animation:scroll 38s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:'Instrument Serif',serif;font-size:30px;color:rgba(255,255,255,.55);white-space:nowrap}
+.marquee-track .dotsep{color:var(--accent);opacity:.7}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sec-head{text-align:center;max-width:780px;margin:0 auto 56px}
+.sec-head h2{font-family:'Instrument Serif',serif;font-size:clamp(34px,4.6vw,58px);line-height:1.05;letter-spacing:-0.02em;margin:14px 0}
+.sec-head p{color:var(--muted);font-size:17px;margin:0}
+
+/* HOW IT WORKS */
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px;transition:transform .35s, border-color .35s, background .35s;position:relative;overflow:hidden}
+.step-card:hover{transform:translateY(-6px);border-color:rgba(37,99,235,.45);background:var(--card-2)}
+.step-num{font-family:'Instrument Serif',serif;font-size:46px;color:#7aa9ff;line-height:1}
+.step-card h3{font-weight:700;font-size:19px;margin:14px 0 10px;letter-spacing:-0.01em}
+.step-card p{color:var(--muted);font-size:14.5px;margin:0;line-height:1.6}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.stats-row h2{font-family:'Instrument Serif',serif;font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-0.02em;margin:8px 0 18px}
+.stats-row p{color:var(--muted);font-size:17px;margin-bottom:28px;max-width:520px}
+.stats-bento{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.bento{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px;transition:transform .3s, border-color .3s}
+.bento:hover{transform:translateY(-4px);border-color:var(--border-strong)}
+.bento .num{font-family:'Instrument Serif',serif;font-size:54px;line-height:1}
+.bento .lbl{color:var(--muted);margin-top:10px;font-size:14px}
+
+/* TESTIMONIALS */
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.t-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;transition:transform .3s, border-color .3s;display:flex;flex-direction:column;gap:18px}
+.t-card:hover{transform:translateY(-4px);border-color:var(--border-strong)}
+.t-card.featured{border-color:rgba(37,99,235,.55);box-shadow:0 30px 80px -40px var(--accent-glow);background:linear-gradient(180deg,#16315e,#0f2347)}
+.t-card .quote{font-family:'Instrument Serif',serif;font-size:21px;line-height:1.35;color:#eaf0fb}
+.t-card .who{display:flex;align-items:center;gap:12px;margin-top:auto}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#1e3a8a);display:grid;place-items:center;font-weight:700;font-size:14px}
+.t-card .name{font-weight:700;font-size:14.5px}
+.t-card .role{color:var(--muted-2);font-size:13px}
+
+/* GUARANTEE */
+.guarantee{max-width:780px;margin:0 auto;text-align:center;background:linear-gradient(180deg,#16315e,#0f2347);border:1px solid rgba(37,99,235,.4);border-radius:24px;padding:56px 36px;box-shadow:0 40px 100px -40px var(--accent-glow)}
+.shield{width:74px;height:74px;border-radius:20px;margin:0 auto 18px;background:linear-gradient(140deg,#2563eb,#1e3a8a);display:grid;place-items:center;box-shadow:0 20px 50px -20px var(--accent-glow);font-size:34px}
+.guarantee h2{font-family:'Instrument Serif',serif;font-size:clamp(32px,4vw,48px);margin:6px 0 14px;letter-spacing:-0.02em}
+.guarantee p{color:var(--muted);font-size:17px;max-width:560px;margin:0 auto 28px}
+
+/* BOOKING */
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.book-grid h2{font-family:'Instrument Serif',serif;font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-0.02em;margin:14px 0 18px}
+.book-grid p{color:var(--muted);font-size:16.5px;margin:0 0 24px}
+.perks{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.perks li{display:flex;align-items:center;gap:10px;color:#dbe4f4;font-size:15px}
+.perks .check{width:22px;height:22px;border-radius:50%;background:rgba(37,99,235,.18);color:#7aa9ff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.cal-frame-card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;min-height:620px;display:flex;flex-direction:column}
+.cal-frame-card iframe{flex:1;width:100%;border:0;background:transparent;min-height:620px}
+.cal-note{padding:10px 16px;color:var(--muted-2);font-size:12.5px;font-style:italic;border-top:1px solid var(--border);background:rgba(255,255,255,.02);text-align:center}
+
+/* VSL */
+.vsl-wrap{max-width:980px;margin:0 auto;background:#000;border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 50px 120px -40px rgba(0,0,0,0.65)}
+.vsl-aspect{position:relative;width:100%;padding-top:56.25%}
+.vsl-aspect iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* RIBBON */
+.ribbon{background:linear-gradient(90deg,#1d4ed8,#2563eb,#1d4ed8);padding:22px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
+.ribbon .marquee-track{animation-duration:30s;gap:48px}
+.ribbon .marquee-track span{font-family:'Instrument Serif',serif;font-size:28px;color:#fff;font-style:italic}
+.ribbon .marquee-track .star{color:#bcd0ff;font-style:normal}
+
+/* FOOTER */
+footer{padding:72px 0 28px;border-top:1px solid var(--border);background:#070f1f}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+.foot-grid h4{font-size:13px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted-2);margin:0 0 14px;font-weight:600}
+.foot-grid a{display:block;color:#cfd7e6;font-size:14.5px;padding:6px 0;transition:color .2s}
+.foot-grid a:hover{color:#fff}
+.foot-tag{color:var(--muted);max-width:340px;margin-top:14px;font-size:14.5px}
+.foot-bot{margin-top:48px;border-top:1px solid var(--border);padding-top:22px;color:var(--muted-2);font-size:13px;text-align:center}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s, transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width: 980px){
+  .stats-row,.book-grid{grid-template-columns:1fr;gap:32px}
+  .steps-grid{grid-template-columns:repeat(2,1fr)}
+  .t-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:24px}
+}
+@media (max-width: 640px){
+  .hero{padding:130px 0 60px}
+  .steps-grid,.t-grid,.stats-bento{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .mockup-body{padding:18px}
+  .bars{height:120px;gap:8px}
+  .bento .num{font-size:42px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="bm-nav" id="bmNav">
+  <div class="container bm-nav-inner">
+    <a href="#top" class="logo">
+      <span class="logo-mark">B</span>
+      <span><span class="light">Basix</span><b>Media</b></span>
+    </a>
+    <a href="https://cal.com/atharvahinge/discovery" target="_blank" rel="noreferrer" class="btn">Book a Call <span>→</span></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="top" class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="container hero-inner">
+    <div class="badge reveal"><span class="dot"></span> Founders Doing $10k/mo+ <span>👇</span></div>
+    <h1 class="hero-title reveal">Sign 5-10 <span class="accent">High-Ticket</span> clients with X and LinkedIn <span class="accent">content</span> - On Autopilot.</h1>
+    <p class="hero-sub reveal">Get 10+ qualified inbound leads in 60 days (or less)</p>
+    <div class="hero-cta-row reveal">
+      <a href="https://cal.com/atharvahinge/discovery" target="_blank" rel="noreferrer" class="btn lg">Book a Call with the founder <span>→</span></a>
+      <a href="#how" class="btn lg ghost">How it works</a>
+    </div>
+
+    <div class="mockup reveal">
+      <div class="mockup-bar">
+        <span class="dotr r"></span><span class="dotr y"></span><span class="dotr g"></span>
+        <span class="url">basixmedia.app/dashboard/founders</span>
+      </div>
+      <div class="mockup-body">
+        <div class="stats-grid">
+          <div class="stat-tile"><div class="label">Inbound DMs / Month</div><div class="value">+34</div><span class="delta">↑ 180%</span></div>
+          <div class="stat-tile"><div class="label">Profile Impressions</div><div class="value">+2.1M</div><span class="delta">↑ 4× this month</span></div>
+          <div class="stat-tile"><div class="label">Follower Growth</div><div class="value">+1,840</div><span class="delta">↑ consistent</span></div>
+        </div>
+        <div class="bars" id="heroBars"></div>
+      </div>
+    </div>
+
+    <div class="review-row reveal"><span class="stars">★★★★★</span><span>47+ verified client reviews</span></div>
+  </div>
+</header>
+
+<!-- VSL -->
+<section class="section">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Watch</div>
+      <h2>How We Turn your Content Into An Inbound Pipeline</h2>
+      <p>A 8-minute breakdown of the exact system we run for founders exactly like you.</p>
+    </div>
+    <div class="vsl-wrap reveal">
+      <div class="vsl-aspect">
+        <iframe src="https://www.youtube.com/embed/rZWvKXIdAQs?rel=0" title="Basix Media VSL" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="eyebrow reveal">Founders we've worked with are from:</div>
+    <div class="marquee reveal">
+      <div class="marquee-track" id="partnersTrack"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="section">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">How it works</div>
+      <h2>A simple audit to Inbound leads in <span style="font-style:bold;color:#3878ef">60 Days</span></h2>
+      <p>A done-for-you content system that turns your X/LinkedIn account into an inbound pipeline.</p>
+    </div>
+    <div class="steps-grid" id="stepsGrid"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section" id="statsSection">
+  <div class="container stats-row">
+    <div class="reveal">
+      <div class="eyebrow" style="text-align:left">Proof</div>
+      <h2>Real Results For <span style="font-style:normal;color:#7aa9ff">Real Founders</span></h2>
+      <p>From solo SaaS founders to 8-figure CEOs, our system has one job: make your content bring clients to you.</p>
+      <a href="https://cal.com/atharvahinge/discovery" target="_blank" rel="noreferrer" class="btn lg">Book Your Brand Q&amp;A Call →</a>
+    </div>
+    <div class="stats-bento" id="statsBento"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Founders, on the record</div>
+      <h2>What Happens When Your Content Starts Working</h2>
+      <p>These are real DMs we get daily from the clients we work with (some names changed for NDA purposes).</p>
+    </div>
+    <div class="t-grid" id="tGrid"></div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="section">
+  <div class="container">
+    <div class="guarantee reveal">
+      <div class="shield">🛡️</div>
+      <div class="eyebrow">Risk-free</div>
+      <h2>Our 60-Day Inbound Guarantee</h2>
+      <p>If we don't generate you at least 10 qualified inbound DMs in your first 60 days, we keep working until we do, for FREE.</p>
+      <a href="https://cal.com/atharvahinge/discovery" target="_blank" rel="noreferrer" class="btn lg">Book a free call →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book" class="section">
+  <div class="container book-grid">
+    <div class="reveal">
+      <div class="eyebrow" style="text-align:left">Book Now</div>
+      <h2>Schedule a 1:1 <span style="font-style:normal;color:#7aa9ff">Strategy Call</span></h2>
+      <p>No pitch. No fluff. We'll audit your X profile live, show you exactly what's holding you back, and build a custom content roadmap for you on the call.</p>
+      <ul class="perks">
+        <li><span class="check">✓</span>30-min live profile audit</li>
+        <li><span class="check">✓</span>Custom content angle strategy</li>
+        <li><span class="check">✓</span>Competitor gap analysis</li>
+        <li><span class="check">✓</span>No contracts or commitments</li>
+      </ul>
+    </div>
+    <div class="cal-frame-card reveal">
+      <iframe src="https://cal.com/atharvahinge/discovery" title="Book a call with Basix Media"></iframe>
+      <div class="cal-note">Powered by Cal.com - pick a slot that works for you.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RIBBON -->
+<section class="ribbon">
+  <div class="marquee">
+    <div class="marquee-track" id="ribbonTrack"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo"><span class="logo-mark">B</span><span><span class="light">Basix</span><b>Media</b></span></a>
+        <p class="foot-tag">Turning founder content into inbound leads on X - consistently.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#how">How It Works</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="https://cal.com/atharvahinge/discovery" target="_blank" rel="noreferrer">Book a Call</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="#">Terms &amp; Conditions</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Disclaimer</a>
+      </div>
+    </div>
+    <div class="foot-bot">© 2026 Basix Media. All rights reserved. Results vary by founder and niche.</div>
+  </div>
+</footer>
+
+<script>
+// Data
+const PARTNERS=["Y Combinator","Techstars","Product Hunt","IndieHackers","Beehiiv","Substack","Maven","Lemon Squeezy"];
+const STEPS=[
+  {n:"01",t:"Founder Audit",d:"We audit your X profile, your offer, and your audience. We find exactly what content angles will attract your ideal clients."},
+  {n:"02",t:"Content System Build",d:"We build your full content engine: hooks, threads, carousels, reply strategy - done-for-you in 7 days."},
+  {n:"03",t:"Go Live & Optimize",d:"Content goes live. We monitor engagement, tweak angles daily, and optimize until inbound DMs are flowing consistently."},
+  {n:"04",t:"Scale & Compound",d:"Once the system is working, we double down. Most founders see 3–5 inbound leads/week within 60 days."}
+];
+const STATS=[
+  {to:50,suffix:"+",label:"Founders Scaled"},
+  {to:500,suffix:"M+",label:"Impressions Generated"},
+  {to:14,suffix:"",label:"Days Avg. to First Lead"},
+  {to:6,suffix:"×",label:"Avg. Engagement Lift"}
+];
+const TESTIMONIALS=[
+  {q:"I will never hire a ghostwriter who isn't you.",n:"Michael Davidson",r:"founder - ArkBridge",featured:true,i:"MD"},
+  {q:"You can't be kidding, 50K in 1 year of starting on X, just excited for whats coming haha.",n:"An",r:"CEO at a consulting firm",i:"A"},
+  {q:"Closed a $12k deal from a single thread they wrote for me. ROI was immediate.",n:"James Okafor",r:"SEO Agency owner",i:"JO"},
+  {q:"Not gonna lie I hated posting on X, but you guys are lifesavers, been getting DMs every week.",n:"Maria Chen",r:"Solo Founder",i:"MC"},
+  {q:"3 inbound calls booked in the first 48 hours of our first campaign going live if I am not wrong.",n:"Tom Eriksen",r:"Founder – B2B SaaS",i:"TE"},
+  {q:"Bro you're the best investment I ever made lol, scaling the heck out of X.",n:"Danielle Brooks",r:"Founder – Media Co.",i:"DB"}
+];
+
+// Render bars
+const heroBars=document.getElementById("heroBars");
+[28,42,36,55,48,62,70,82,100].forEach((h,i)=>{
+  const b=document.createElement("div");
+  b.className="bar"+(i===8?" glow":"");
+  b.style.height=h+"%";
+  heroBars.appendChild(b);
+});
+
+// Render partners marquee (duplicated for seamless loop)
+const partnersTrack=document.getElementById("partnersTrack");
+[...PARTNERS,...PARTNERS].forEach(p=>{
+  const s=document.createElement("span");
+  s.innerHTML=p+'<span class="dotsep" style="margin-left:64px">·</span>';
+  partnersTrack.appendChild(s);
+});
+
+// Render steps
+const stepsGrid=document.getElementById("stepsGrid");
+STEPS.forEach(s=>{
+  const div=document.createElement("div");
+  div.className="step-card reveal";
+  div.innerHTML=`<div class="step-num">${s.n}</div><h3>${s.t}</h3><p>${s.d}</p>`;
+  stepsGrid.appendChild(div);
+});
+
+// Render stats bento
+const statsBento=document.getElementById("statsBento");
+STATS.forEach((s,i)=>{
+  const div=document.createElement("div");
+  div.className="bento reveal";
+  div.innerHTML=`<div class="num" data-to="${s.to}" data-suffix="${s.suffix}">0${s.suffix}</div><div class="lbl">${s.label}</div>`;
+  statsBento.appendChild(div);
+});
+
+// Render testimonials
+const tGrid=document.getElementById("tGrid");
+TESTIMONIALS.forEach(t=>{
+  const div=document.createElement("div");
+  div.className="t-card reveal"+(t.featured?" featured":"");
+  div.innerHTML=`<div class="stars" style="font-size:14px">★★★★★</div><div class="quote">"${t.q}"</div><div class="who"><div class="avatar">${t.i}</div><div><div class="name">${t.n}</div><div class="role">${t.r}</div></div></div>`;
+  tGrid.appendChild(div);
+});
+
+// Render ribbon
+const ribbonTrack=document.getElementById("ribbonTrack");
+const ribbonItems=["Build Your Brand","✦","Turn Content Into Leads","✦","60-Day Guarantee","✦","Basix Media","✦"];
+for(let k=0;k<6;k++){
+  ribbonItems.forEach(it=>{
+    const s=document.createElement("span");
+    if(it==="✦") s.className="star";
+    s.textContent=it;
+    ribbonTrack.appendChild(s);
+  });
+}
+
+// Nav scroll blur
+const nav=document.getElementById("bmNav");
+const onScroll=()=>nav.classList.toggle("scrolled",window.scrollY>40);
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+// Reveal IO
+const revealIO=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); revealIO.unobserve(e.target);} });
+},{threshold:0.14});
+document.querySelectorAll(".reveal").forEach(el=>revealIO.observe(el));
+
+// Count up
+const countIO=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const el=e.target;
+    const to=parseInt(el.dataset.to,10);
+    const suffix=el.dataset.suffix||"";
+    const start=performance.now(),dur=1600;
+    const tick=(t)=>{
+      const p=Math.min(1,(t-start)/dur);
+      const eased=1-Math.pow(1-p,3);
+      el.textContent=Math.round(to*eased)+suffix;
+      if(p<1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    countIO.unobserve(el);
+  });
+},{threshold:0.4});
+document.querySelectorAll(".bento .num").forEach(el=>countIO.observe(el));
+
+// Smooth-scroll with 80px nav offset
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener("click",ev=>{
+    const id=a.getAttribute("href");
+    if(id.length<2) return;
+    const el=document.querySelector(id);
+    if(!el) return;
+    ev.preventDefault();
+    const y=el.getBoundingClientRect().top+window.scrollY-80;
+    window.scrollTo({top:y,behavior:"smooth"});
+  });
+});
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f33af58990f054c',t:'MTc3NzM1NDMzMA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"7f7b0fd8732c4326aae4b9d58d5c514a","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
